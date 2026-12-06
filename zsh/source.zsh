@@ -1,16 +1,16 @@
-# all variables used in shell and scripts
+# Source all custom variables
 source "$DOTFILES/zsh/variables.zsh"
 
-# iterm2 shell integration
-source ~/.iterm2_shell_integration.zsh
+# iTerm2 shell integration
+[[ -f ~/.iterm2_shell_integration.zsh ]] && source ~/.iterm2_shell_integration.zsh
 
-# custom zsh PROMPT
+# Custom Zsh prompt
 source "$DOTFILES/zsh/zsh_prompt.zsh"
 
-# custom fuctions
+# Custom functions
 source "$DOTFILES/zsh/functions.zsh"
 
-# load oh-my-zsh
+# Load oh-my-zsh framework
 source "$ZSH/oh-my-zsh.sh"
 
 PATH="$PATH"
