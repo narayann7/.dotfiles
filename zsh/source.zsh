@@ -52,3 +52,4 @@ export NVM_DIR="$HOME/.nvm"
 export PATH="/Users/narayan/.shorebird/bin:$PATH"
 
 
+export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
