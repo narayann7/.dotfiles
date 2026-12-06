@@ -1,9 +1,29 @@
 # Source git and GitHub related scripts
 source "$DOTFILES/scripts/shell/git_and_gh.zsh"
 
-# Homebrew functions
+
+ocr() {
+local img="/private/tmp/ocr.png"
+
+screencapture -i "$img" || return 1
+[[ ! -f "$img" ]] && return 1
+
+tesseract "$img" stdout --dpi 300 -l eng 2>/dev/null \
+  | sed 's/[[:space:]]\+$//' \
+  | pbcopy
+
+rm -f "$img"
+}
+
+
 function down() {
-    brew install "$1"
+    brew install $1
+}
+function remove() {
+    brew remove $1
+}
+function update() {
+    brew update
 }
 
 function remove() {
@@ -61,24 +81,48 @@ crepos() {
     code "$DOTFILES" "/Users/narayan/github:narayann7/dump"
 }
 
-# Lazy load NVM to improve Zsh startup time
+dsa() {
+
+    code /Users/narayan/projects/narayann7/dump
+
+}
+
+kdsa() {
+    # Kill Visual Studio Code
+    pkill -9 -f "code"
+
+    # Kill Firefox
+    pkill -f "Firefox"
+
+    # Kill Obsidian
+    pkill -f "Obsidian"
+}
+
+# nvm slows zsh down, so we lazy load it and use a custom node function to load it
 # lazy_load_nvm() {
-#     unset -f npm node nvm
-#     export NVM_DIR="$HOME/.nvm"
-#     [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
+#   unset -f npm node nvm
+#   export NVM_DIR=~/.nvm
+#   [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
 # }
-
 # npm() {
-#     lazy_load_nvm
-#     command npm "$@"
+#   lazy_load_nvm
+#   npm $@
 # }
-
 # node() {
-#     lazy_load_nvm
-#     command node "$@"
+#   lazy_load_nvm
+#   node $@
+# }
+# nvm() {
+#   lazy_load_nvm
+#   nvm $@
 # }
 
-# nvm() {
-#     lazy_load_nvm
-#     command nvm "$@"
-# }
+pyinit() {
+    local dir="$1"
+    python3 "$DOTFILES/scripts/py/init.py" "$dir"
+    cd "$dir" || return
+    source venv/bin/activate
+}
+
+
+

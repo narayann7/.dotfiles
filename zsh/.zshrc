@@ -8,7 +8,6 @@ source "$DOTFILES/zsh/variables.zsh"
 # Configure Oh My Zsh plugins
 plugins=(
     git
-    fzf-tab
     zsh-autosuggestions
     zsh-syntax-highlighting
     # zsh-autocomplete  # it conflicts with zsh-autosuggestions
@@ -34,3 +33,23 @@ function shellExit {
 
 # Execute shellExit function on shell exit
 trap shellExit EXIT
+
+eval "$(atuin init zsh --disable-up-arrow)"
+bindkey '^r' atuin-search
+
+
+
+# Added by Antigravity IDE
+export PATH="/Users/narayan/.antigravity-ide/antigravity-ide/bin:$PATH"
+
+# Added by Antigravity IDE
+export PATH="/Users/narayan/.antigravity-ide/antigravity-ide/bin:$PATH"
+export PATH=$PATH:$HOME/.maestro/bin
+export PATH="/Users/narayan/.local/bin:$PATH"
+
+## [Completion]
+## Completion scripts setup. Remove the following line to uninstall
+[[ -f /Users/narayan/.dart-cli-completion/zsh-config.zsh ]] && . /Users/narayan/.dart-cli-completion/zsh-config.zsh || true
+## [/Completion]
+
+
